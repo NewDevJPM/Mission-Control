@@ -13,7 +13,8 @@ import { useCloudUsageSettings } from "../../CloudUsageMeter";
 import { OrganizationSettings } from "../../OrganizationSettings";
 import { useSheetOffered } from "../../AccountMenu";
 import { PlacesTogetherSwitch } from "../../PlacesTogetherSwitch";
-import { SettingRow, SettingsGroup, SettingsLinkRow, SettingsRows } from "../../SettingsPrimitives";
+import { Segmented, SettingRow, SettingsGroup, SettingsLinkRow, SettingsRows } from "../../SettingsPrimitives";
+import { MissionControlTab } from "../MissionControl";
 import { UpdatesConsentRow } from "../../UpdatesConsent";
 import { useAccountSummary, useYou } from "../account-summary";
 import { useSettingsShell } from "../settings-shell";
@@ -89,8 +90,19 @@ export function AccountPage() {
   </>;
 }
 
+/** Plan & billing's two views: the plan itself, and Mission Control (the local node view). The plan opens first. */
+function PlanTabs({ value, onChange }: { value: "plan" | "mission-control"; onChange: (next: "plan" | "mission-control") => void }) {
+  return (
+    <div data-plan-tabs="" className="px-4">
+      <Segmented value={value} onChange={onChange} label={t("settings.missionControl.tabs")}
+        options={[{ value: "plan", label: t("settings.missionControl.planTab") }, { value: "mission-control", label: t("settings.missionControl.tab") }]} />
+    </div>
+  );
+}
+
 export function PlanPage() {
   const { ctx, place } = useSettingsShell();
+  const [tab, setTab] = useState<"plan" | "mission-control">("plan");
   const linkRequest = useStoreSelector((state) => state.appSettingsCloudLink), teamHome = useStoreSelector((state) => state.config?.team), dispatch = useStoreDispatch();
   const { usage, upgrade, dialog } = useCloudUsageSettings();
   if (!ctx.desktop) {
@@ -104,7 +116,9 @@ export function PlanPage() {
       </SettingsGroup>
     );
   }
+  if (tab === "mission-control") return <><PlanTabs value={tab} onChange={setTab} /><MissionControlTab /></>;
   return <>
+    <PlanTabs value={tab} onChange={setTab} />
     <CloudAccountSettings part="plan" advanced={ctx.advanced} cloudHome={ctx.cloud} teamHome={teamHome} linkRequest={linkRequest}
       usage={usage} upgrade={upgrade}
       // A Cloud's own cost stays off its paid plan's card (§1.3: it must never read as a second bill).
