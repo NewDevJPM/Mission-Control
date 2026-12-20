@@ -1,3 +1,17 @@
+> **Fork notice (NewDevJPM/Mission-Control):** This repository is Nate's (`NewDevJPM`) public fork of
+> [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot), the open-source Grok Bot
+> alternative (upstream site: openmausbot.com, upstream repo:
+> `https://github.com/milind-soni/OpenMausBot`). It is kept as a reference fork for JPM Rockford
+> Mission Control. As checked on 2026-12-20, `main` matches upstream commit `7dbfb76` (2026-12-16)
+> with no local commits and is 178 commits behind upstream `main` (GitHub compare). The only local
+> addition found is the unmerged remote branch `mission-control-tab` (commit `0f9a187`, 2026-12-16):
+> a "Mission Control" tab in Settings → Plan & billing (`server/routes/mission-control.ts`,
+> `shared/mission-control.ts`, `src/components/settings/MissionControl.tsx`, their tests,
+> `src/components/settings/pages/AccountPages.tsx`, `server/routes/table.ts`, `src/locales/en.json`).
+> Upstream owns the product and releases; this fork is not affiliated with or endorsed by upstream
+> beyond the Apache-2.0 license. **Fork status:** Active reference fork (verified 2026-12-20) — Nate
+> decides keep vs archive. Local fork docs: `AGENTS.md`, `STATUS.md`, `docs/README.md`.
+
 <div align="center">
 
 # OpenMausBot
