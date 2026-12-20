@@ -1,0 +1,43 @@
+# STATUS — Mission-Control (NewDevJPM fork)
+
+> **Read this file first** after `README.md` and `AGENTS.md`. It is the living state of this fork:
+> `Now`, `Next`, `Blocked`, and an append-only `Log`.
+>
+> **Before you finish any session**, append one dated entry to `## Log` at the bottom: what changed,
+> what is next, blockers, and how it was verified. **Append only — never rewrite, reorder or delete
+> earlier entries.** Update `## Now` / `## Next` / `## Blocked` only if they actually changed.
+>
+> **Improve the instructions you used.** If `AGENTS.md`, a doc or this file was wrong, thin or
+> confusing, fix it in the same change and note that in your Log entry. The next agent starts from
+> the latest entry and `## Next`.
+>
+> State only what you checked (path, command, commit sha). Mark anything else `unverified`.
+> Never write secrets, real database URLs, customer data or chat transcripts here.
+
+## Now
+- 2026-12-20 — This repo is a **public fork** (`isFork=true`) of `milind-soni/OpenMausBot` (parent reported by GitHub API; repo created 2026-12-16; homepage `https://www.mausbot.com/`). Default branch `main` is at `7dbfb76` (2026-12-16T23:37:53+05:30, upstream commit "fix(data): key the small-box DuckDB budget by database and hold it across a call (#9942)"); no NewDevJPM-authored commits exist on `main`. Source: `git log`, `git log --author=NewDevJPM`, GitHub API.
+- 2026-12-20 — GitHub compare `milind-soni:main...NewDevJPM:main`: status `behind`, `ahead_by: 0`, `behind_by: 178`. This fork's `main` has no local changes and trails upstream by 178 commits. Source: `gh api repos/NewDevJPM/Mission-Control/compare/milind-soni:main...NewDevJPM:main`.
+- 2026-12-20 — The only local addition found is remote branch `origin/mission-control-tab`, commit `0f9a187` (2026-12-16T17:16:15-06:00, NewDevJPM) "feat(settings): add Mission Control tab to Plan & billing": 8 files, +597/-2 (`server/routes/mission-control.ts`, `server/routes/mission-control.test.ts`, `shared/mission-control.ts`, `src/components/settings/MissionControl.tsx`, `src/components/settings/MissionControl.dom.test.ts`, `src/components/settings/pages/AccountPages.tsx`, `src/locales/en.json`, `server/routes/table.ts`). No open PR on this repo as of the 2026-12-20 check (`gh pr list`). Unverified: whether this branch is deployed or used on any host.
+- 2026-12-20 — Local `check_repo.py .` reports a pre-existing `secrets.hygiene` finding in upstream files: `docs/superpowers/plans/2026-08-31-06-memory-surface.md` (openai/anthropic-key-shaped example), `shared/publish-scrub.vectors.json` (github-token-shaped scrub test vector), `src/github-sign-in-preview.tsx` (github-token-shaped preview fixture). All three were inspected with values redacted: they are synthetic example/test tokens from upstream, not credentials. Remote mode scans docs only and passes. Left unchanged (upstream code/tests; docs-only sweep).
+- 2026-12-20 — Upstream is `https://github.com/milind-soni/OpenMausBot` (Apache-2.0; `enterprise/` source-available separately). Registry row `mission-control`: Nate decides keep vs archive. Local docs added in this sweep: fork notice in `README.md`, extended `AGENTS.md`, this `STATUS.md`, `docs/README.md`.
+
+## Next
+- [ ] Nate: decide keep-vs-archive for this fork and record it in the registry (`docs/source-of-truth/registry.md` row `mission-control`). If archiving, archive; if keeping, keep syncing upstream.
+- [ ] If keeping and the local tab is wanted: open a PR from `mission-control-tab` (after rebasing/merging current upstream `main` into it), then run `pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test` in CI and review the Mission Control tab diff.
+- [ ] Decide whether to catch `main` up to upstream (178 commits behind on 2026-12-20) via a normal merge; never force-push shared branches.
+- [ ] Confirm the three upstream synthetic token fixtures are acceptable to the local rubric (remote passes); do not edit upstream tests/fixtures just to satisfy the local scan without an owner-approved reason.
+- [ ] Keep the README fork notice, `.env.example` and `docs/README.md` current if local additions or upstream tracking change.
+
+## Blocked
+- Keep-vs-archive decision for the fork — owner: Nate — next action: decide and record in the registry — since 2026-12-16.
+- Local code checks (`pnpm typecheck`, `pnpm lint`, `pnpm test`) were not run in the docs-only sweep: dependencies are not installed on the sweep machine (repo ~825 MB) and no code changed. Unverified for `mission-control-tab`; CI will run them on a PR — owner: next code change/CI.
+- Local rubric `secrets.hygiene` false positives in upstream fixtures — owner: Nate/upstream — next action: decide whether to allowlist synthetic upstream fixtures in the checker; no action taken in docs sweep.
+
+## Log
+<!-- Append new entries at the bottom. Never edit, reorder or delete existing entries. -->
+
+### 2026-12-20 — B2 Wave 1 sweep (Capy, Global View Tracking) — elite-repo docs standard
+- changed: added a fork notice to `README.md` (fork, upstream URL, what is added locally on `mission-control-tab`, upstream tracking and behind count, dated fork status); added `STATUS.md` and `docs/README.md` (full docs index); extended `AGENTS.md` with fork context, hard limits, rule-to-command checks, pitfalls with reasons, where-things-live map, skills (`skills/*/SKILL.md`) and recursive-append rule. Docs only; upstream code, tests, config and workflows untouched.
+- next: Nate decides keep-vs-archive; if keeping, PR `mission-control-tab` and catch `main` up to upstream via merge.
+- blocked: keep-vs-archive decision (owner Nate); local `pnpm` checks not run (no deps installed, docs-only change).
+- verified: `python3 check_repo.py .` local (checker copy from Global View Tracking drive) after change: 100% Elite (21 passed, 0 failed, 2 meta skipped) except pre-existing local `secrets.hygiene` upstream fixtures noted in `## Now`; `git diff --check` clean; rubric before 52% (12/23) remote main.
