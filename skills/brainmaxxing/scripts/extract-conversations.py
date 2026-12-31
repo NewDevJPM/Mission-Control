@@ -72,18 +72,6 @@ def file_mod_date(fpath: str) -> date:
     return datetime.fromtimestamp(os.path.getmtime(fpath)).date()
 
 
-def _git_repo_root(path: str) -> str:
-    """Return the enclosing git work-tree root for path, or an empty string."""
-    cur = os.path.realpath(os.path.abspath(path))
-    while True:
-        if os.path.exists(os.path.join(cur, ".git")):
-            return cur
-        parent = os.path.dirname(cur)
-        if parent == cur:
-            return ""
-        cur = parent
-
-
 def main():
     parser = argparse.ArgumentParser(
         description="Extract messages from Claude Code conversation JSONL files."
@@ -99,13 +87,6 @@ def main():
                         help="Minimum file size in bytes (default: 500)")
 
     args = parser.parse_args()
-
-    repo = _git_repo_root(args.output_dir)
-    if repo:
-        sys.exit(
-            "refusing to write extracted conversations inside a git repo (%s); "
-            "use a /tmp-style path outside the repo" % repo
-        )
 
     os.makedirs(args.output_dir, exist_ok=True)
 

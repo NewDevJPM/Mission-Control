@@ -66,3 +66,8 @@
 - next: unchanged.
 - blocked: unchanged.
 - verified: no `%BT%` in the copy; `diff -qr` vs org shows only `SKILL.md` (intentional `/tmp` guidance + backtick fix) and the two guarded scripts; `sh -n` and `py_compile` pass; `git diff --check` clean.
+### 2026-12-31 — Brainmaxxing follow-up 5: re-sync to final org skill revision (23:3xZ)
+- changed: replaced the repo-local skill copy with the final canonical org `brainmaxxing` skill (27 files, 37,798 B; `SKILL.md` sha256 `750fe929d916e3ce4adddcaf5e3e81ae77594be362c69cb9092f896e45f07149`, `scripts/snapshot.sh` `6d52f04d28ce0b757fe6c4f9ea9f921056f039c9faa0d02366e9c92b5d2f2bb8`, `scripts/check-memory-index.sh` `c286da2ffc3110799f7b5531ccf7667ea0e3389bed2ce61e2b42a157dd0c2bd7`), dropping the earlier repo-local script/SKILL edits in favor of the canonical fixed `snapshot.sh` (validates `<dir>`, atomic temp + rename) and ruminate guidance (`<out>` outside the repo, e.g. `~/.capy/work/brain-ruminate/`). The `.gitignore` brainmaxxing outputs block is kept.
+- next: unchanged.
+- blocked: unchanged.
+- verified: `diff -r` against the canonical dir is clean (0 differences); `sh -n` and `py_compile` pass; `check-memory-index.sh .agents/memory` reports 0 unindexed; `snapshot.sh /nonexistent-dir /tmp/x.md` exits 1 without touching the existing file; repo checks re-run; `git diff --check` clean.
