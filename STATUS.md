@@ -41,3 +41,8 @@
 - next: Nate decides keep-vs-archive; if keeping, PR `mission-control-tab` and catch `main` up to upstream via merge.
 - blocked: keep-vs-archive decision (owner Nate); local `pnpm` checks not run (no deps installed, docs-only change).
 - verified: `python3 check_repo.py .` local (checker copy from Global View Tracking drive) after change: 100% Elite (21 passed, 0 failed, 2 meta skipped) except pre-existing local `secrets.hygiene` upstream fixtures noted in `## Now`; `git diff --check` clean; rubric before 52% (12/23) remote main.
+### 2026-12-31 — Brainmaxxing memory install (Skill Capture, HOME-253)
+- changed: installed the brainmaxxing memory system — `.agents/memory/` vault (index `MEMORY.md`, `principles.md`, 16 `principles/*.md` verbatim from the org skill), repo-local skill copy at `skills/brainmaxxing/` (this repo's `skills/` convention, one copy), the `## Agent memory (brain)` section in the fork-local router of `AGENTS.md`, and a Claude Code SessionStart hook (`.claude/hooks/inject-memory.sh` + `.claude/settings.json`). Docs/tooling only; no upstream code, tests or config changed.
+- next: agents read `.agents/memory/MEMORY.md` before editing and add topic notes via the reflect step as project knowledge accrues.
+- blocked: `python3 check_repo.py .` documented in AGENTS.md is not present in this checkout — owner: fork maintainer — next action: add the checker copy or update the AGENTS.md command; not run here.
+- verified: `git diff --check` clean; `.claude/settings.json` parses; `.claude/hooks/inject-memory.sh` prints the header and `MEMORY.md`. `pnpm` checks not run (docs-only change, dependencies not installed).
