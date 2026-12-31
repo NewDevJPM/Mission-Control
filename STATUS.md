@@ -46,3 +46,8 @@
 - next: agents read `.agents/memory/MEMORY.md` before editing and add topic notes via the reflect step as project knowledge accrues.
 - blocked: `python3 check_repo.py .` documented in AGENTS.md is not present in this checkout — owner: fork maintainer — next action: add the checker copy or update the AGENTS.md command; not run here.
 - verified: `git diff --check` clean; `.claude/settings.json` parses; `.claude/hooks/inject-memory.sh` prints the header and `MEMORY.md`. `pnpm` checks not run (docs-only change, dependencies not installed).
+### 2026-12-31 — Brainmaxxing follow-up: re-sync skill copy from updated org skill (HOME-6067 review)
+- changed: re-synced `skills/brainmaxxing/` (27 files) from the updated org skill (fixed `scripts/check-memory-index.sh` now follows one level of index links; new `templates/claude-hook-inject-memory.sh` and `templates/claude-settings-sessionstart.json`; updated `SKILL.md` and section templates), replaced `.claude/hooks/inject-memory.sh` and `.claude/settings.json` with the org templates, and pointed `## Skills to open` at the memory-loop skill so it no longer claims no `SKILL.md` exists. Docs/tooling only.
+- next: unchanged.
+- blocked: unchanged.
+- verified: `diff -qr` matches the org skill; `sh skills/brainmaxxing/scripts/check-memory-index.sh .agents/memory` reports no unindexed notes; `.claude/settings.json` parses and the hook prints the header + `MEMORY.md`; `git diff --check` clean.

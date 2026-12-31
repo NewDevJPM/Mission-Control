@@ -121,6 +121,7 @@ Open the skill before the work it names:
 - `skills/publish-to-netlify/SKILL.md`, `skills/social-posts/SKILL.md`, `skills/script-burgers/SKILL.md`, `skills/wrap-api/SKILL.md` — publishing/promo/API work.
 - `.claude/skills/verify-omb/SKILL.md` — verifying server/conversation changes on an isolated fake-engine instance.
 - `.claude/skills/windows-release/SKILL.md` — Windows desktop build/release work.
+- `skills/brainmaxxing/SKILL.md` — the memory loop (brain, reflect, meditate, ruminate); see Agent memory above.
 Section 1 limits and the upstream notes above still win when a skill disagrees.
 
 ## 7. Recursive append (required on every session)

@@ -62,7 +62,8 @@ For a periodic pass: past Capy sessions via `tools.thread.list` and `tools.threa
 - `scripts/snapshot.sh <dir> <out>` — concatenate every `.md` in a vault for auditing.
 - `scripts/check-memory-index.sh <vault>` — read-only: lists vault notes not referenced in `MEMORY.md`; fix by adding index lines.
 - `scripts/extract-conversations.py` — upstream Claude Code JSONL extractor (Claude Code only).
-- `templates/agents-section.md`, `templates/claude-section.md` — ready sections for a repo's `AGENTS.md` / `CLAUDE.md`.
+- `templates/agents-section.md`, `templates/claude-section.md` — ready sections for a repo's `AGENTS.md` / `CLAUDE.md` (adapt the skill path if the repo keeps skills outside `.agents/skills/`, e.g. `skills/` or `.cursor/skills/`; repos with an append-only `STATUS.md` Log still get their dated entry).
+- `templates/claude-hook-inject-memory.sh` + `templates/claude-settings-sessionstart.json` — Claude Code SessionStart hook that prints `.agents/memory/MEMORY.md`; only install where `.claude/` or `CLAUDE.md` already exists, merging into existing settings without clobbering keys.
 
 ## Attribution
 
