@@ -76,3 +76,8 @@
 - next: unchanged.
 - blocked: local `python3 check_repo.py .` reports the pre-existing `secrets.hygiene` FAIL from upstream synthetic fixtures documented in §3 (same 5 files on `origin/main`); none of the added brainmaxxing files are flagged.
 - verified: hook run from `server/` with `CLAUDE_PROJECT_DIR` prints the header + `MEMORY.md`; `python3 check_repo.py .` → 20 passed / 1 failed (pre-existing secrets.hygiene) / 2 skipped; `git diff --check` clean.
+### 2026-12-31 — Brainmaxxing follow-up 7: org hook template fix synced (HOME-253)
+- changed: synced `skills/brainmaxxing/templates/claude-settings-sessionstart.json` and `references/upstream.md` from the current canonical org skill (hook command now the quoted `"$CLAUDE_PROJECT_DIR/.claude/hooks/inject-memory.sh"`), and replaced the repo's `.claude/settings.json` with that template verbatim so SessionStart survives a session cwd in a subdirectory. No other files changed.
+- next: unchanged.
+- blocked: unchanged.
+- verified: hook command runs from `server/` with `CLAUDE_PROJECT_DIR` set (prints header + `MEMORY.md`, exit 0); `.claude/settings.json` parses and equals the org template; `diff -r skills/brainmaxxing` vs the canonical org skill is clean; `git diff --check` clean.
