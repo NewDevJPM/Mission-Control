@@ -51,3 +51,13 @@
 - next: unchanged.
 - blocked: unchanged.
 - verified: `diff -qr` matches the org skill; `sh skills/brainmaxxing/scripts/check-memory-index.sh .agents/memory` reports no unindexed notes; `.claude/settings.json` parses and the hook prints the header + `MEMORY.md`; `git diff --check` clean.
+### 2026-12-31 — Brainmaxxing follow-up 2: script guards, .gitignore, doc pointers (HOME-6065 review)
+- changed: hardened the repo-local skill scripts (`snapshot.sh`, `extract-conversations.py`) to refuse output paths inside a git work tree so vault snapshots and extracted transcripts must go to a `/tmp`-style path (SKILL.md scripts section says so), added a `.gitignore` block for brainmaxxing outputs (`brain-snapshot*.md`, `brain-transcripts/`, `transcripts/`, `extracted-conversations/`), and added `.agents/memory` + `skills/brainmaxxing` pointers to `AGENTS.md` where-things-live, `README.md` and `docs/README.md`. Docs/tooling only; the script guard is repo-local hardening until the org skill adopts it.
+- next: unchanged.
+- blocked: unchanged.
+- verified: guard behavior tested (snapshot/extract refuse repo paths and accept `/tmp` paths); `sh -n` and `py_compile` pass; repo checks re-run; `git diff --check` clean.
+### 2026-12-31 — Brainmaxxing follow-up 3: snapshot.sh guard hardening (HOME-6070 review)
+- changed: `snapshot.sh` now fails nonzero before touching `<output>` when `<dir>` is not a directory, refuses an output path inside a git work tree, and writes via a temp file + `mv` so a failed run never truncates an existing file. Same repo-local guard as follow-up 2; org skill copy still needs the same guard.
+- next: unchanged.
+- blocked: unchanged.
+- verified: `snapshot.sh /nonexistent-dir /tmp/x.md` exits 1 and leaves the existing file untouched; in-repo output exits 1 with README byte-identical; `/tmp` output writes atomically; `sh -n` passes.

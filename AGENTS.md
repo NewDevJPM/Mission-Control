@@ -91,6 +91,7 @@ code changed. Run the matching upstream check for any code change and let CI rep
 
 ## 4. Where things live
 - Fork docs: `STATUS.md`, `docs/README.md`, fork notice in `README.md`, `.env.example`.
+- Agent memory (brain): `.agents/memory/MEMORY.md` (index) + `principles.md` / `principles/`; memory-loop skill copy at `skills/brainmaxxing/SKILL.md`; Claude Code SessionStart hook at `.claude/hooks/inject-memory.sh`.
 - Upstream docs: `docs/README.md` index, `docs/verification/README.md` (isolated fixture verification), `DESIGN.md` (UI rules), `CONTRIBUTING.md`, `SECURITY.md`, `LICENSING.md`.
 - App UI: `src/`; harness server: `server/`; shared wire types/contracts: `shared/`; desktop shell: `electron/`.
 - Workspace packages: `packages/`, `apps/`, `apps/docs/`; native helpers: `native/`; relay: `relay/`; connectors: `connector/`; Cloudflare: `cloudflare/`; deploy: `deploy/`; enterprise (separate license): `enterprise/`; evals: `evals/`; third-party notices: `third_party/`.

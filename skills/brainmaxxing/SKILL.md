@@ -55,13 +55,13 @@ A Captain can delegate the audit to a fresh crew thread; a crew thread can run i
 
 ## 5. Ruminate — mine past sessions
 
-For a periodic pass: past Capy sessions via `tools.thread.list` and `tools.thread.get(transcript)`, or the obelisk memory snapshot (skill `obelisk-memory`); Claude Code JSONL transcripts with `python3 scripts/extract-conversations.py <dir> <out> --batches N`. Extract uncaptured corrections, preferences and knowledge; skip what the vault already covers; route findings through the reflect routing. Keep vaults lean; never dump transcripts into them.
+For a periodic pass: past Capy sessions via `tools.thread.list` and `tools.thread.get(transcript)`, or the obelisk memory snapshot (skill `obelisk-memory`); Claude Code JSONL transcripts with `python3 scripts/extract-conversations.py <dir> /tmp/brain-transcripts --batches N`. Extract uncaptured corrections, preferences and knowledge; skip what the vault already covers; route findings through the reflect routing. Keep vaults lean; never dump transcripts into them.
 
 ## Scripts and templates
 
-- `scripts/snapshot.sh <dir> <out>` — concatenate every `.md` in a vault for auditing.
+- `scripts/snapshot.sh <dir> <out>` — concatenate every `.md` in a vault for auditing; `<out>` must be outside the repo (for example `/tmp/brain-snapshot.md`; the script refuses repo paths).
 - `scripts/check-memory-index.sh <vault>` — read-only: lists vault notes not referenced in `MEMORY.md`; fix by adding index lines.
-- `scripts/extract-conversations.py` — upstream Claude Code JSONL extractor (Claude Code only).
+- `scripts/extract-conversations.py` — upstream Claude Code JSONL extractor (Claude Code only); its output dir must be outside the repo (for example `/tmp/brain-transcripts`; the script refuses repo paths).
 - `templates/agents-section.md`, `templates/claude-section.md` — ready sections for a repo's `AGENTS.md` / `CLAUDE.md` (adapt the skill path if the repo keeps skills outside `.agents/skills/`, e.g. `skills/` or `.cursor/skills/`; repos with an append-only `STATUS.md` Log still get their dated entry).
 - `templates/claude-hook-inject-memory.sh` + `templates/claude-settings-sessionstart.json` — Claude Code SessionStart hook that prints `.agents/memory/MEMORY.md`; only install where `.claude/` or `CLAUDE.md` already exists, merging into existing settings without clobbering keys.
 
