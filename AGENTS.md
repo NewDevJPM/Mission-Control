@@ -67,7 +67,7 @@ This repo keeps a brain in `.agents/memory/`: `MEMORY.md` is the index and `prin
 ## 2. Checks (rule to command)
 | Rule / area | Check |
 | --- | --- |
-| Fork doc standard (README fork notice / AGENTS / STATUS / docs index / env manifest) | `python3 check_repo.py .` using the Global View Tracking checker copy (`handoffs/spine/check_repo.py` on the captain drive) |
+| Fork doc standard (README fork notice / AGENTS / STATUS / docs index / env manifest) | `python3 check_repo.py .` using the checker copy at `check_repo.py` (canonical: `org-dev-s-workspace/source-of-truth/check_repo.py` on the captain drive) |
 | TypeScript typecheck (upstream rule; requires `pnpm install`) | `pnpm typecheck` |
 | Lint (upstream rule; `oxlint --deny-warnings .`) | `pnpm lint` |
 | Tests (upstream rule; `vitest run` + broker/electron/packaged-server) | `pnpm test` |
@@ -90,7 +90,7 @@ code changed. Run the matching upstream check for any code change and let CI rep
 - **Docs-only sweep must not change `.env.example` semantics** — it is the upstream Compose/self-host manifest (`OMB_*`, images, volumes, relay token); names and comments only, no real values.
 
 ## 4. Where things live
-- Fork docs: `STATUS.md`, `docs/README.md`, fork notice in `README.md`, `.env.example`.
+- Fork docs: `STATUS.md`, `docs/README.md`, fork notice in `README.md`, `.env.example`; `check_repo.py` — Elite repo rubric checker copy.
 - Agent memory (brain): `.agents/memory/MEMORY.md` (index) + `principles.md` / `principles/`; memory-loop skill copy at `skills/brainmaxxing/SKILL.md`; Claude Code SessionStart hook at `.claude/hooks/inject-memory.sh`.
 - Upstream docs: `docs/README.md` index, `docs/verification/README.md` (isolated fixture verification), `DESIGN.md` (UI rules), `CONTRIBUTING.md`, `SECURITY.md`, `LICENSING.md`.
 - App UI: `src/`; harness server: `server/`; shared wire types/contracts: `shared/`; desktop shell: `electron/`.

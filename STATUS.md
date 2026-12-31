@@ -71,3 +71,8 @@
 - next: unchanged.
 - blocked: unchanged.
 - verified: `diff -r` against the canonical dir is clean (0 differences); `sh -n` and `py_compile` pass; `check-memory-index.sh .agents/memory` reports 0 unindexed; `snapshot.sh /nonexistent-dir /tmp/x.md` exits 1 without touching the existing file; repo checks re-run; `git diff --check` clean.
+### 2026-12-31 — Brainmaxxing follow-up 6: hook uses $CLAUDE_PROJECT_DIR; check_repo.py added (HOME-6066 review)
+- changed: `.claude/settings.json` SessionStart command now runs `"$CLAUDE_PROJECT_DIR"/.claude/hooks/inject-memory.sh` so the hook works when the session cwd is a subdirectory (the org template still has the cwd-relative form; reported to Skill Capture); added `check_repo.py` (copy of `org-dev-s-workspace/source-of-truth/check_repo.py`) so `python3 check_repo.py .` in AGENTS.md works, and corrected the stale `handoffs/spine/check_repo.py` path in AGENTS.md §2. Docs/tooling only; no upstream code, tests or config changed.
+- next: unchanged.
+- blocked: local `python3 check_repo.py .` reports the pre-existing `secrets.hygiene` FAIL from upstream synthetic fixtures documented in §3 (same 5 files on `origin/main`); none of the added brainmaxxing files are flagged.
+- verified: hook run from `server/` with `CLAUDE_PROJECT_DIR` prints the header + `MEMORY.md`; `python3 check_repo.py .` → 20 passed / 1 failed (pre-existing secrets.hygiene) / 2 skipped; `git diff --check` clean.
