@@ -61,3 +61,8 @@
 - next: unchanged.
 - blocked: unchanged.
 - verified: `snapshot.sh /nonexistent-dir /tmp/x.md` exits 1 and leaves the existing file untouched; in-repo output exits 1 with README byte-identical; `/tmp` output writes atomically; `sh -n` passes.
+### 2026-12-31 — Brainmaxxing follow-up 4: SKILL.md re-sync from org, backtick artifact fixed (HOME-6094 review)
+- changed: re-copied `skills/brainmaxxing/SKILL.md` from the current org skill (23:24Z: skill-folder row allows the repo's own skill folder; SessionStart hook only where `.claude/` exists), restored backticks where the org copy has a literal `%BT%` escaping artifact (reported to Skill Capture), and kept the repo-local `/tmp`-style output guidance on the `snapshot.sh` / `extract-conversations.py` bullets. The two scripts keep the repo-local out-of-repo guards; the other 25 skill files match the org skill byte-for-byte.
+- next: unchanged.
+- blocked: unchanged.
+- verified: no `%BT%` in the copy; `diff -qr` vs org shows only `SKILL.md` (intentional `/tmp` guidance + backtick fix) and the two guarded scripts; `sh -n` and `py_compile` pass; `git diff --check` clean.

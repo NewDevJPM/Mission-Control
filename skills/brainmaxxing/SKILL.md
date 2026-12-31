@@ -13,7 +13,7 @@ Installed org skill (2026-12-31; adopted by Nate: "Need this implemented … Acr
 | --- | --- | --- |
 | Repo brain | `<repo>/.agents/memory/` — index `MEMORY.md` | project knowledge: invariants, gotchas, decisions, subsystem notes; `principles.md` + `principles/*.md` (16 engineering principles) |
 | Org brain | `~/.capy/drive/org-dev-s-workspace/brain/` | shared principles, cross-project lessons (`lessons.md`), Capy platform gotchas (`capy-gotchas.md`) |
-| Repo-local skill copy | `<repo>/.agents/skills/brainmaxxing/` | so Codex, Claude Code and Replit agents in the repo find the loop too |
+| Repo-local skill copy | the repo's own skill folder — `<repo>/.agents/skills/brainmaxxing/` by default, else `skills/brainmaxxing/` or `.cursor/skills/brainmaxxing/` where that is the repo's convention (one copy only) | so Codex, Claude Code and Replit agents in the repo find the loop too |
 
 Repo rules win. Plans, progress logs, per-change summaries and proof screenshots never go in a repo tree (rda-platform `no-plan-bloat` fails them); plans live in git history or Capy Drive `plans/`.
 
@@ -59,11 +59,11 @@ For a periodic pass: past Capy sessions via `tools.thread.list` and `tools.threa
 
 ## Scripts and templates
 
-- `scripts/snapshot.sh <dir> <out>` — concatenate every `.md` in a vault for auditing; `<out>` must be outside the repo (for example `/tmp/brain-snapshot.md`; the script refuses repo paths).
+- `scripts/snapshot.sh <dir> <out>` — concatenate every `.md` in a vault for auditing; `<out>` must be outside the repo (for example `/tmp/brain-snapshot.md`; the script refuses repo paths and exits nonzero on a missing directory).
 - `scripts/check-memory-index.sh <vault>` — read-only: lists vault notes not referenced in `MEMORY.md`; fix by adding index lines.
 - `scripts/extract-conversations.py` — upstream Claude Code JSONL extractor (Claude Code only); its output dir must be outside the repo (for example `/tmp/brain-transcripts`; the script refuses repo paths).
 - `templates/agents-section.md`, `templates/claude-section.md` — ready sections for a repo's `AGENTS.md` / `CLAUDE.md` (adapt the skill path if the repo keeps skills outside `.agents/skills/`, e.g. `skills/` or `.cursor/skills/`; repos with an append-only `STATUS.md` Log still get their dated entry).
-- `templates/claude-hook-inject-memory.sh` + `templates/claude-settings-sessionstart.json` — Claude Code SessionStart hook that prints `.agents/memory/MEMORY.md`; only install where `.claude/` or `CLAUDE.md` already exists, merging into existing settings without clobbering keys.
+- `templates/claude-hook-inject-memory.sh` + `templates/claude-settings-sessionstart.json` — Claude Code SessionStart hook that prints `.agents/memory/MEMORY.md`; install the hook only where `.claude/` already exists (merge into existing settings without clobbering keys); a repo with only `CLAUDE.md` gets the `# Brain` section, not a new `.claude/` folder.
 
 ## Attribution
 
