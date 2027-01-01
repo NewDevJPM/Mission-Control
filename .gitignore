@@ -48,3 +48,9 @@ deploy/podman/.env
 deploy/podman/.env.*
 !deploy/podman/.env.example
 /.env
+
+# Brainmaxxing skill outputs (vault snapshots, extracted chat transcripts) never go in git
+brain-snapshot*.md
+brain-transcripts/
+transcripts/
+extracted-conversations/

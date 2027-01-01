@@ -12,6 +12,7 @@ with the code, the code wins and the doc should be fixed in the same change.
 | `AGENTS.md` (repo root) | Upstream agent notes (verification, DESIGN.md, comment rules) + fork hard limits, checks, pitfalls, where things live, skills, recursive append |
 | `STATUS.md` (repo root) | Fork state: upstream tracking, local branch diff, keep-vs-archive decision for Nate, append-only Log |
 | `.env.example` (repo root) | Config manifest for Compose/self-hosting (`OMB_*`, `ENGINES`, image, volumes, relay token); names and comments only, never real values |
+| `.agents/memory/MEMORY.md` | Agent brain index (principles and project notes) + `principles.md`/`principles/`; skill copy at `skills/brainmaxxing/SKILL.md`; `.claude/hooks/inject-memory.sh` SessionStart hook |
 
 ## Start here (upstream)
 

@@ -35,6 +35,14 @@ More specific `AGENTS.md` files override this note within their directories.
 This repo is Nate's (`NewDevJPM`) public fork of `milind-soni/OpenMausBot`. The upstream notes above
 still bind. This section adds the fork context, limits, checks and paths.
 
+## Agent memory (brain)
+
+This repo keeps a brain in `.agents/memory/`: `MEMORY.md` is the index and `principles.md` (with `principles/`) holds the engineering principles. Skill: `brainmaxxing`; repo-local copy at `skills/brainmaxxing/SKILL.md`. Claude Code loads `MEMORY.md` at session start via `.claude/hooks/inject-memory.sh`.
+
+- **Before editing:** read `.agents/memory/MEMORY.md` and the notes and principles for what you touch.
+- **After a mistake, a correction, or a notable discovery:** run the reflect step — update or add one topic note under `.agents/memory/`, add its line to `MEMORY.md`, and route anything reusable to the org skill bank (Skill Capture HOME-253). Encode rules structurally when you can (lint rule, test, script); a brain note is for judgment calls.
+- **Keep it lean:** one topic per file, ~50 lines max, bullets over prose, no secrets, no plans or per-change summaries in the tree.
+
 ## Fork context
 - Upstream: `https://github.com/milind-soni/OpenMausBot` (Apache-2.0; `enterprise/` has its own
   source-available license). Local fork: `https://github.com/NewDevJPM/Mission-Control`.
@@ -59,7 +67,7 @@ still bind. This section adds the fork context, limits, checks and paths.
 ## 2. Checks (rule to command)
 | Rule / area | Check |
 | --- | --- |
-| Fork doc standard (README fork notice / AGENTS / STATUS / docs index / env manifest) | `python3 check_repo.py .` using the Global View Tracking checker copy (`handoffs/spine/check_repo.py` on the captain drive) |
+| Fork doc standard (README fork notice / AGENTS / STATUS / docs index / env manifest) | `python3 check_repo.py .` using the checker copy at `check_repo.py` (canonical: `org-dev-s-workspace/source-of-truth/check_repo.py` on the captain drive) |
 | TypeScript typecheck (upstream rule; requires `pnpm install`) | `pnpm typecheck` |
 | Lint (upstream rule; `oxlint --deny-warnings .`) | `pnpm lint` |
 | Tests (upstream rule; `vitest run` + broker/electron/packaged-server) | `pnpm test` |
@@ -82,7 +90,8 @@ code changed. Run the matching upstream check for any code change and let CI rep
 - **Docs-only sweep must not change `.env.example` semantics** — it is the upstream Compose/self-host manifest (`OMB_*`, images, volumes, relay token); names and comments only, no real values.
 
 ## 4. Where things live
-- Fork docs: `STATUS.md`, `docs/README.md`, fork notice in `README.md`, `.env.example`.
+- Fork docs: `STATUS.md`, `docs/README.md`, fork notice in `README.md`, `.env.example`; `check_repo.py` — Elite repo rubric checker copy.
+- Agent memory (brain): `.agents/memory/MEMORY.md` (index) + `principles.md` / `principles/`; memory-loop skill copy at `skills/brainmaxxing/SKILL.md`; Claude Code SessionStart hook at `.claude/hooks/inject-memory.sh`.
 - Upstream docs: `docs/README.md` index, `docs/verification/README.md` (isolated fixture verification), `DESIGN.md` (UI rules), `CONTRIBUTING.md`, `SECURITY.md`, `LICENSING.md`.
 - App UI: `src/`; harness server: `server/`; shared wire types/contracts: `shared/`; desktop shell: `electron/`.
 - Workspace packages: `packages/`, `apps/`, `apps/docs/`; native helpers: `native/`; relay: `relay/`; connectors: `connector/`; Cloudflare: `cloudflare/`; deploy: `deploy/`; enterprise (separate license): `enterprise/`; evals: `evals/`; third-party notices: `third_party/`.
@@ -113,6 +122,7 @@ Open the skill before the work it names:
 - `skills/publish-to-netlify/SKILL.md`, `skills/social-posts/SKILL.md`, `skills/script-burgers/SKILL.md`, `skills/wrap-api/SKILL.md` — publishing/promo/API work.
 - `.claude/skills/verify-omb/SKILL.md` — verifying server/conversation changes on an isolated fake-engine instance.
 - `.claude/skills/windows-release/SKILL.md` — Windows desktop build/release work.
+- `skills/brainmaxxing/SKILL.md` — the memory loop (brain, reflect, meditate, ruminate); see Agent memory above.
 Section 1 limits and the upstream notes above still win when a skill disagrees.
 
 ## 7. Recursive append (required on every session)
